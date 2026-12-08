@@ -129,7 +129,7 @@ def update_order(order_id):
 def delete_order(order_id):
     data = load_data()
     orders = data["orders"]
-    for i in orders:
+    for i in range(len(orders)):
         if orders[i]["id"] == order_id:
             if orders[i]["status"] not in ["Canceled", "Delivered"]:
                 return jsonify({"message":"Cancel order first"}), 400
